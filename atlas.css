@@ -224,4 +224,12 @@ footer p{font-size:13px}
 .legend{min-height:36px;margin:5px 0 0}
 .legend p{font-size:16px;margin:0}
 }
+#kinds #vertical{display:flex;align-items:center;gap:8px}
+#vertical:before{content:"";border:1.5px solid currentColor;width:7px;height:13px;border-radius:2px;display:block}
+#list.portraits .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#list.portraits .tile[data-cols]{grid-column:auto}
+#list.portraits .picture{height:auto;aspect-ratio:9/16}
+#list.portraits .cardInfo{align-items:start;flex-direction:column;gap:5px}
+#list.portraits .cardInfo span{line-height:1.3;font-size:12px;text-transform:none;letter-spacing:normal}
+@media(max-width:700px){#list.portraits .tiles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

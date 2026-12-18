@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d2c">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Da proa do Morrão às águas do Buracão, uma viagem por 29 lugares da Chapada Diamantina em 74 imagens de cenários recriados em 3D.">
+<title>Atlas de Paisagens · Chapada Diamantina</title>
+<link rel="preload" as="image" href="vistas/morrao-1.webp" fetchpriority="high">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ridge" viewBox="0 0 64 40">
+<path d="M2 30 15 23 20 9 33 7 36 20 42 14 50 13 53 22 62 28M2 35 17 28 24 13 29 12 34 26 45 19 48 19 51 26 62 32M11 37 21 31 26 23 32 32 46 25 53 31 61 36" stroke-width="1.8"/>
+<circle cx="47" cy="6" r="3.8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20 M13 5L20 12 13 19"/></symbol>
+<symbol id="geo" viewBox="0 0 24 24"><path d="M2 5 9 2 15 5 22 2 V19L15 22 9 19 2 22Z M9 2V19M15 5V22"/></symbol>
+<symbol id="mag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12H20"/></symbol>
+</svg>
+<main>
+<section class="cover" aria-label="Destaques da Chapada">
+<button id="artwork" aria-label="Ampliar a imagem de capa"><img id="hero" src="vistas/morrao-1.webp" width="1600" height="960" fetchpriority="high" alt="Morrão em 3D ao entardecer"></button>
+<header class="wrap">
+<div class="brand"><svg class="crest" aria-hidden="true"><use href="#ridge"/></svg><span>Atlas de Paisagens</span></div>
+<nav><a href="#galeria">Galeria</a><button class="showMap"><svg aria-hidden="true"><use href="#geo"/></svg>Mapa</button></nav>
+</header>
+<div class="mast wrap">
+<div class="eyebrow"><i></i>Bahia <span>·</span> Brasil</div>
+<h1>Chapada<br><em>Diamantina</em></h1>
+<p>29 lugares da Chapada recriados em 3D.</p>
+</div>
+<div class="foot wrap">
+<a class="explore" href="#galeria"><span class="circle"><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></span>Explorar o atlas</a>
+<div class="slides">
+<button id="caption" aria-label="Abrir imagem em destaque"><small id="slideNum"></small><span id="slideName"></span></button>
+<div class="pair"><button class="circle" id="before" aria-label="Destaque anterior"><svg class="reverse"><use href="#arrow"/></svg></button><button class="circle" id="after" aria-label="Próximo destaque"><svg><use href="#arrow"/></svg></button></div>
+</div></div>
+</section>
+<section id="galeria" class="wrap">
+<div class="controls">
+<div><div class="kicker">Atlas de Paisagens <span>/</span> 3D</div><h2>Galeria <em id="total" aria-live="polite"></em></h2></div>
+<div class="find">
+<label class="query"><svg><use href="#mag"/></svg><input id="search" type="search" placeholder="Buscar um lugar" aria-label="Buscar por lugar ou região" autocomplete="off"></label>
+<select id="area" aria-label="Filtrar região"><option value="">Todas as regiões</option></select>
+</div></div>
+<div id="kinds" role="group" aria-label="Filtrar por paisagem"></div>
+<div id="list"></div>
+<div id="empty" hidden><p>Nenhum lugar encontrado.</p><button class="reset">Limpar filtros</button></div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="outro"><svg class="crest"><use href="#ridge"/></svg><div>Atlas de Paisagens<br><em>Chapada Diamantina</em></div></div>
+<p>Interpretações artísticas em 3D criadas no Blender. As imagens retratam cenários digitais da Chapada e de seu entorno.</p>
+<a href="#top">Voltar ao alto <svg class="up"><use href="#arrow"/></svg></a>
+<details><summary>Créditos cartográficos</summary>
+<p>Contorno do Parque Nacional da Chapada Diamantina a partir da base pública do ICMBio. Localização esquemática dos cenários. Dados geográficos de IBGE, ANA e © OpenStreetMap contributors, ODbL.</p>
+<p>Relevo produzido com Copernicus WorldDEM-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+<p>© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Contains modified Copernicus Sentinel data 2026.</p></details>
+</div></footer>
+<dialog id="regions" aria-labelledby="mapTitle">
+<div class="mapTop"><h2 id="mapTitle">Mapa das regiões</h2><button id="mapX" class="circle" aria-label="Fechar mapa"><svg><use href="#close"/></svg></button></div>
+<div class="maps"><svg id="silhouette" viewBox="0 0 380 480" aria-label="Regiões sobre o contorno do parque" role="img"></svg>
+<div id="choices"></div></div>
+<p class="fine">Localização aproximada das cenas e contorno do Parque Nacional da Chapada Diamantina. Fonte do limite cartográfico · ICMBio.</p>
+</dialog>
+<dialog id="viewer" aria-labelledby="current">
+<div class="lightbox">
+<div class="bar"><div><small id="section"></small><h2 id="current"></h2></div>
+<div class="pair"><button class="circle" id="minusBtn" aria-label="Reduzir imagem"><svg><use href="#minus"/></svg></button><button class="circle" id="plusBtn" aria-label="Ampliar imagem"><svg><use href="#plus"/></svg></button><button class="circle" id="exit" aria-label="Fechar galeria"><svg><use href="#close"/></svg></button></div>
+</div>
+<div class="stage" id="stage"><img id="full" alt="" draggable="false"></div>
+<div class="legend"><button class="circle" id="back" aria-label="Vista anterior"><svg class="reverse"><use href="#arrow"/></svg></button>
+<div aria-live="polite"><p id="detail"></p><small id="meter"></small></div>
+<button class="circle" id="forward" aria-label="Vista seguinte"><svg><use href="#arrow"/></svg></button></div>
+<div id="strip" aria-label="Perspectivas do mesmo lugar"></div>
+</div>
+</dialog>
+</body></html>
